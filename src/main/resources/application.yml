@@ -1,0 +1,61 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOriginPatterns: "*"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+                allowCredentials: true
+          routes:
+            - id: ms-inventario
+              uri: http://ms-inventario:8081
+              predicates:
+                - Path=/api/inventario/**
+              filters:
+                - AuthFilter
+
+            - id: ms-pedidos
+              uri: http://ms-pedidos:8082
+              predicates:
+                - Path=/api/pedidos/**
+              filters:
+                - AuthFilter
+
+            - id: ms-envios
+              uri: http://ms-envios:8083
+              predicates:
+                - Path=/api/envios/**
+              filters:
+                - AuthFilter
+
+            - id: ms-usuarios-auth
+              uri: http://ms-usuarios:8084
+              predicates:
+                - Path=/api/auth/**
+
+            - id: ms-usuarios
+              uri: http://ms-usuarios:8084
+              predicates:
+                - Path=/api/usuarios/**
+              filters:
+                - AuthFilter
+
+            - id: ms-notificaciones
+              uri: http://ms-notificaciones:8085
+              predicates:
+                - Path=/api/notificaciones/**
+              filters:
+                - AuthFilter
+
+jwt:
+  secret: smartlogix-secret-key-2024-muy-segura-debe-ser-larga
+  expiration: 86400000
